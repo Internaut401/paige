@@ -1,10 +1,48 @@
-# Changelog
+# Changes
 
 All notable changes to Paige are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.123.0] - 2026-11-09
+
+### Added
+
+- Add a table render hook that applies Bootstrap table styling and supports table attributes and column alignment.
+
+## [0.122.0] - 2026-10-29
+
+### Upgrade
+
+- Rename custom HTML include files from `head-*` and `body-*` to `html-head-*` and `html-body-*`.
+- Rename Paige partials to use `tag-` or `tags-` prefixes; update custom partial overrides to the new filenames.
+
+### Added
+
+- Add `site-body-first.html` and `site-body-last.html` include files.
+
+### Fixed
+
+- Fix HTML include file lookup.
+
+## [0.121.0] - 2026-10-29
+
+### Upgrade
+
+- Rename shortcode templates from `paige/name` to `paige-name`; update custom shortcode calls and template overrides.
+
+### Added
+
+- Download `srcset` images used by the image shortcode.
+- Add hover links to headings.
+
+### Changed
+
+- Use Dart Sass for shortcode style processing.
+- Copy image resources relative to each page's permalink.
+- Update shortcode examples and documentation.
 
 ## [0.120.0] - 2026-10-10
 
@@ -2264,7 +2302,10 @@ No notable user-facing changes.
 
 - Initial Paige theme release, including its Go module definition.
 
-[Unreleased]: https://github.com/willfaught/paige/compare/v0.119.0...HEAD
+[Unreleased]: https://github.com/willfaught/paige/compare/v0.123.0...HEAD
+[0.123.0]: https://github.com/willfaught/paige/compare/v0.122.0...v0.123.0
+[0.122.0]: https://github.com/willfaught/paige/compare/v0.121.0...v0.122.0
+[0.121.0]: https://github.com/willfaught/paige/compare/v0.120.0...v0.121.0
 [0.120.0]: https://github.com/willfaught/paige/compare/v0.119.1...v0.120.0
 [0.119.1]: https://github.com/willfaught/paige/compare/v0.119.0...v0.119.1
 [0.119.0]: https://github.com/willfaught/paige/compare/v0.118.0...v0.119.0

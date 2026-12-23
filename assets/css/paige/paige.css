@@ -24,14 +24,9 @@
 }
 
 blockquote {
-    padding: 0.5rem 1rem;
     border-left: 0.25rem solid var(--bs-border-color);
     border-right: 0.25rem solid var(--bs-body-bg);
-}
-
-td,
-th {
-    padding: 0.25rem;
+    padding: 0.5rem 1rem;
 }
 
 .highlight .chroma .hl,
@@ -40,11 +35,11 @@ th {
 }
 
 .paige-row-short:not(:last-child),
+.paige-shortcode-figure .highlight .chroma pre,
+.paige-shortcode-figure .highlight pre.chroma,
+.paige-shortcode-figure .paige-shortcode-quote blockquote,
 .paige-shortcode-figure .paige-shortcode-quote,
 .paige-shortcode-figure .paige-video,
-.paige-shortcode-figure .highlight pre.chroma,
-.paige-shortcode-figure .highlight .chroma pre,
-.paige-shortcode-figure .paige-shortcode-quote blockquote,
 .paige-shortcode-figure figure > div > :last-child,
 .paige-shortcode-gallery .paige-shortcode-figure,
 .paige-shortcode-gallery .paige-shortcode-image,
@@ -52,16 +47,41 @@ blockquote > p:last-of-type {
     margin-bottom: 0;
 }
 
+.paige-row-short:last-child,
+.paige-row-tall,
 .paige-shortcode-figure,
 .paige-shortcode-gallery,
 .paige-shortcode-image,
 .paige-shortcode-quote,
-.paige-row-short:last-child,
-.paige-row-tall,
 .paige-video,
 #paige-page-content > *,
 table {
     margin-bottom: 1rem;
+}
+
+.paige-heading-link {
+    color: color-mix(in srgb, var(--bs-link-color), transparent 0.5);
+    margin-left: 0.5rem;
+    opacity: 0;
+    text-decoration: none;
+}
+
+.paige-heading-link::after {
+    content: "#";
+}
+
+:hover > .paige-heading-link,
+:target > .paige-heading-link,
+.paige-heading-link:focus,
+.paige-heading-link:hover {
+    color: var(--bs-link-color);
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .paige-heading-link {
+        transition: color 0.15s ease-in-out, opacity 0.15s ease-in-out;
+    }
 }
 
 {{ $colorscheme := $page.Param "paige.site.color_scheme" }}

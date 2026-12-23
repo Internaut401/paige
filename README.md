@@ -114,14 +114,7 @@ please share it by [posting a link](https://github.com/willfaught/paige/discussi
     $ hugo new site yoursite
     ```
 
-3. Create a post:
-
-    ```sh
-    $ cd yoursite
-    $ hugo new yourpost.md
-    ```
-
-4. Configure your module:
+3. Configure your module:
 
     ```sh
     $ sh
@@ -134,7 +127,7 @@ please share it by [posting a link](https://github.com/willfaught/paige/discussi
     EOF
     ```
 
-5. Configure the Paige module:
+4. Configure the Paige module:
 
     ```sh
     $ sh
@@ -144,6 +137,13 @@ please share it by [posting a link](https://github.com/willfaught/paige/discussi
     [[module.imports]]
     path = "github.com/willfaught/paige"
     EOF
+    ```
+
+5. Create a post:
+
+    ```sh
+    $ cd yoursite
+    $ hugo new yourpost.md
     ```
 
 6. Build and run the site for development:
@@ -463,7 +463,7 @@ title = "Search"
 
 ### Code
 
-The `paige/code` shortcode provides highlighted code.
+The `paige-code` shortcode provides highlighted code.
 
 Parameters:
 
@@ -480,7 +480,7 @@ Body: Required. String. The code.
 
 ### Email
 
-The `paige/email` shortcode hides e-mail addresses from robots.
+The `paige-email` shortcode hides e-mail addresses from robots.
 
 Parameters:
 
@@ -493,7 +493,7 @@ Body: Required. String. Markdown. The content.
 
 ### Figure
 
-The `paige/figure` shortcode provides a figure.
+The `paige-figure` shortcode provides a figure.
 
 Parameters:
 
@@ -522,7 +522,7 @@ Body: Required. String. Markdown. The content.
 
 ### Gallery
 
-The `paige/gallery` shortcode provides an arrangement of images.
+The `paige-gallery` shortcode provides an arrangement of images.
 
 Parameters:
 
@@ -565,7 +565,7 @@ Body: Optional. String. HTML. The images.
 
 ### Icon
 
-The `paige/icon` shortcode provides a web font icon.
+The `paige-icon` shortcode provides a web font icon.
 
 Parameters:
 
@@ -582,7 +582,7 @@ Body: None.
 
 ### Image
 
-The `paige/image` shortcode provides an image.
+The `paige-image` shortcode provides an image.
 
 Parameters:
 
@@ -629,7 +629,7 @@ Body: None.
 
 ### Quote
 
-The `paige/quote` shortcode provides a quotation.
+The `paige-quote` shortcode provides a quotation.
 
 Parameters:
 
@@ -642,7 +642,7 @@ Body: Required. String. Markdown. The quotation.
 
 ### Request
 
-The `paige/request` shortcode provides the content for a URL.
+The `paige-request` shortcode provides the content for a URL.
 
 Parameters:
 
@@ -657,36 +657,36 @@ Body: None.
 
 ### Tabs
 
-The `paige/tabs` shortcode provides tab buttons and tab panes.
-It must contain one `paige/tabs/buttons` shortcode, and then one `paige/tabs/panes` shortcode.
+The `paige-tabs` shortcode provides tab buttons and tab panes.
+It must contain one `paige-tabs-buttons` shortcode, and then one `paige-tabs-panes` shortcode.
 
 Parameters: None.
 
 Body: Required. String. HTML. The tab buttons and tab panes.
 
-The `paige/tabs/buttons` shortcode provides tab buttons.
-It must contain one or more `paige/tabs/button` shortcodes.
-Each `paige/tabs/button` shortcode corresponds to the `paige/tabs/pane` shortcode in the same position.
+The `paige-tabs-buttons` shortcode provides tab buttons.
+It must contain one or more `paige-tabs-button` shortcodes.
+Each `paige-tabs-button` shortcode corresponds to the `paige-tabs-pane` shortcode in the same position.
 
 Parameters: None.
 
 Body: Required. String. HTML. The tab buttons.
 
-The `paige/tabs/button` shortcode provides a tab button.
+The `paige-tabs-button` shortcode provides a tab button.
 
 Parameters: None.
 
 Body: Required. String. Markdown. The tab button content.
 
-The `paige/tabs/panes` shortcode provides tab panes.
-It must contain one or more `paige/tabs/pane` shortcodes.
-Each `paige/tabs/pane` shortcode corresponds to the `paige/tabs/button` shortcode in the same position.
+The `paige-tabs-panes` shortcode provides tab panes.
+It must contain one or more `paige-tabs-pane` shortcodes.
+Each `paige-tabs-pane` shortcode corresponds to the `paige-tabs-button` shortcode in the same position.
 
 Parameters: None.
 
 Body: Required. String. HTML. The tab panes.
 
-The `paige/tabs/pane` shortcode provides a tab pane.
+The `paige-tabs-pane` shortcode provides a tab pane.
 
 Parameters: None.
 
@@ -694,7 +694,7 @@ Body: Required. String. Markdown. The tab pane content.
 
 ### Vimeo
 
-The `paige/vimeo` shortcode provides a Vimeo video.
+The `paige-vimeo` shortcode provides a Vimeo video.
 
 Parameters:
 
@@ -759,7 +759,7 @@ See [Vimeo documentation](https://vimeo.zendesk.com/hc/en-us/articles/3600014944
 
 ### YouTube
 
-The `paige/youtube` shortcode provides a YouTube video.
+The `paige-youtube` shortcode provides a YouTube video.
 
 Parameters:
 
@@ -802,12 +802,12 @@ Body: None.
 
 Files can be included in many places in HTML.
 
-| If this file exists in your site                | It is included at                |
-| ------------------------------------------------| ---------------------------------|
-| `layouts/_partials/paige/body-first.html`        | The beginning of the body        |
-| `layouts/_partials/paige/body-last.html`         | The ending of the body           |
-| `layouts/_partials/paige/head-first.html`        | The beginning of the head        |
-| `layouts/_partials/paige/head-last.html`         | The ending of the head           |
+| If this file exists in your site                 | It is included at                |
+| ------------------------------------------------ | -------------------------------- |
+| `layouts/_partials/paige/html-body-first.html`   | The beginning of the HTML body   |
+| `layouts/_partials/paige/html-body-last.html`    | The ending of the HTML body      |
+| `layouts/_partials/paige/html-head-first.html`   | The beginning of the HTML head   |
+| `layouts/_partials/paige/html-head-last.html`    | The ending of the HTML head      |
 | `layouts/_partials/paige/page-body-first.html`   | The beginning of the page body   |
 | `layouts/_partials/paige/page-body-last.html`    | The ending of the page body      |
 | `layouts/_partials/paige/page-first.html`        | The beginning of the page        |
@@ -816,6 +816,8 @@ Files can be included in many places in HTML.
 | `layouts/_partials/paige/page-header-first.html` | The beginning of the page header |
 | `layouts/_partials/paige/page-header-last.html`  | The ending of the page header    |
 | `layouts/_partials/paige/page-last.html`         | The ending of the page           |
+| `layouts/_partials/paige/site-body-first.html`   | The beginning of the site body   |
+| `layouts/_partials/paige/site-body-last.html`    | The ending of the site body      |
 | `layouts/_partials/paige/site-first.html`        | The beginning of the site        |
 | `layouts/_partials/paige/site-footer-first.html` | The beginning of the site footer |
 | `layouts/_partials/paige/site-footer-last.html`  | The ending of the site footer    |
@@ -825,8 +827,8 @@ Files can be included in many places in HTML.
 
 There are kind variants of include files that are included only when the file kind matches the page kind.
 
-| If this file exists in your site               | It is included when         |
-| -----------------------------------------------| ----------------------------|
+| If this file exists in your site                | It is included when         |
+| ----------------------------------------------- | --------------------------- |
 | `layouts/_partials/paige/[PLACE]-home.html`     | The page kind is "home"     |
 | `layouts/_partials/paige/[PLACE]-page.html`     | The page kind is "page"     |
 | `layouts/_partials/paige/[PLACE]-section.html`  | The page kind is "section"  |
@@ -1023,23 +1025,23 @@ Shortcode classes:
 
 <dl>
     <dt><code>.paige-shortcode-code</code></dt>
-    <dd>The container of <code>paige/code</code> shortcodes.</dd>
+    <dd>The container of <code>paige-code</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-email</code></dt>
-    <dd>The container of <code>paige/email</code> shortcodes.</dd>
+    <dd>The container of <code>paige-email</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-figure</code></dt>
-    <dd>The container of <code>paige/figure</code> shortcodes.</dd>
+    <dd>The container of <code>paige-figure</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-gallery</code></dt>
-    <dd>The container of <code>paige/gallery</code> shortcodes.</dd>
+    <dd>The container of <code>paige-gallery</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-icon</code></dt>
-    <dd>The container of <code>paige/icon</code> shortcodes.</dd>
+    <dd>The container of <code>paige-icon</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-image</code></dt>
-    <dd>The container of <code>paige/image</code> shortcodes.</dd>
+    <dd>The container of <code>paige-image</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-quote</code></dt>
-    <dd>The container of <code>paige/quote</code> shortcodes.</dd>
+    <dd>The container of <code>paige-quote</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-vimeo</code></dt>
-    <dd>The container of <code>paige/vimeo</code> shortcodes.</dd>
+    <dd>The container of <code>paige-vimeo</code> shortcodes.</dd>
     <dt><code>.paige-shortcode-youtube</code></dt>
-    <dd>The container of <code>paige/youtube</code> shortcodes.</dd>
+    <dd>The container of <code>paige-youtube</code> shortcodes.</dd>
 </dl>
 
 ### Minimal look
